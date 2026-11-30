@@ -57,7 +57,7 @@ Complete example:
 :::
 ````
 
-The following result uses the three-column landscape syntax above. Compare the card ratio, column count, and the way a title takes precedence over alt text as the caption:
+The following result uses the three-column landscape syntax above. Compare the card ratio, column count, and the captions supplied by the image titles:
 
 :::grid{columns="3" aspect="16/9" fit="cover"}
 ![Parameter example: first landscape image](/images/demos/image-grid-demo/landscape-1.webp "Landscape caption 1")
@@ -69,7 +69,7 @@ The following result uses the three-column landscape syntax above. Compare the c
 
 ## Captions and Alt Text
 
-An image's alt text serves both as accessible alternative text and as its default caption. When an image has an optional title, the title is used as the caption instead:
+Alt text provides an accessible description of an image. Add an optional title to display a caption:
 
 ```markdown
 ![Text used for accessibility](./image.webp "Caption shown below the image")
@@ -77,10 +77,10 @@ An image's alt text serves both as accessible alternative text and as its defaul
 
 In the same row, captions align to the bottom of every card. A wrapping caption does not make the others float at a different height. Ratio text such as `3:4` and `16:9` can be written directly in body text, headings, and alt text without escaping.
 
-This example demonstrates the default alt-text caption, an explicit title caption, and bottom alignment for a longer caption:
+This example shows an image without a caption, a short caption, and a longer caption that wraps:
 
 :::grid{columns="3" aspect="1/1"}
-![This image has no title, so its alt text is the caption](/images/demos/image-grid-demo/square-1.webp)
+![First square sample image](/images/demos/image-grid-demo/square-1.webp)
 
 ![Second square image with accessible alt text](/images/demos/image-grid-demo/square-2.webp "This title is displayed as the caption")
 

@@ -89,8 +89,8 @@ export function ImageGridComponent(properties, children) {
 
 	const items = images.map((image) => {
 		const src = image.properties?.src;
-		const alt = String(image.properties?.alt ?? "");
-		const title = String(image.properties?.title ?? alt);
+		const title = image.properties?.title;
+		const caption = typeof title === "string" ? title.trim() : "";
 
 		return h("figure", { class: "image-grid__item" }, [
 			h(
@@ -100,11 +100,11 @@ export function ImageGridComponent(properties, children) {
 					href: src,
 					"data-fancybox": galleryId,
 					"data-no-swup": "true",
-					"data-caption": title,
+					"data-caption": caption || undefined,
 				},
 				[image],
 			),
-			title ? h("figcaption", { class: "image-grid__caption" }, title) : null,
+			caption ? h("figcaption", { class: "image-grid__caption" }, caption) : null,
 		]);
 	});
 

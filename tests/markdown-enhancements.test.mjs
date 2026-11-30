@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { h } from "hastscript";
 import katex from "katex";
 import "katex/dist/contrib/mhchem.mjs";
 
@@ -11,6 +12,7 @@ import {
 	injectPlantUMLTheme,
 	plantUMLUrl,
 } from "../src/plugins/plantuml-encoder.mjs";
+import { ImageGridComponent } from "../src/plugins/rehype-component-image-grid.mjs";
 import {
 	parseMarkdownImageAlt,
 	rehypeMarkdownImages,
@@ -88,6 +90,28 @@ describe("PlantUML markdown pipeline", () => {
 });
 
 describe("Markdown AST enhancements", () => {
+	it("uses only explicit image titles for grid and lightbox captions", () => {
+		const image = h("img", {
+			src: "./image_153.png",
+			alt: "image-20261013094142953",
+		});
+		const grid = ImageGridComponent({}, [
+			image,
+			h("img", { src: "./diagram.png", alt: "Diagram", title: "  Circuit diagram  " }),
+		]);
+
+		const [untitled, titled] = grid.children;
+		const [untitledLink] = untitled.children;
+		assert.equal(untitled.children.length, 1);
+		assert.equal(untitledLink.properties.dataCaption, undefined);
+		assert.equal(untitledLink.children[0].properties.alt, image.properties.alt);
+
+		const [titledLink, caption] = titled.children;
+		assert.equal(titledLink.properties.dataCaption, "Circuit diagram");
+		assert.equal(caption.tagName, "figcaption");
+		assert.equal(caption.children[0].value, "Circuit diagram");
+	});
+
 	it("enhances Markdown images without discarding existing attributes", () => {
 		const image = {
 			type: "element",

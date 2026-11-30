@@ -4,6 +4,7 @@ import { z } from "astro/zod";
 
 import { postGlob } from "./loaders/post-loader";
 
+// Cached posts contain rendered HTML. Use astro build --force when changing imported Markdown renderers.
 const postsCollection = defineCollection({
 	loader: postGlob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
 	schema: z.object({

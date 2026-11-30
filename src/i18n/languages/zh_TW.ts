@@ -60,7 +60,7 @@ export const zh_TW: Translation = {
 	[Key.anime]: "追番",
 	[Key.diary]: "日記",
 
-	// 設備頁面
+	// 裝置頁面
 	[Key.devices]: "我的設備",
 	[Key.devicesSubtitle]: "這裡展示了我日常使用的各類設備",
 	[Key.devicesViewDetails]: "查看詳情",
@@ -125,7 +125,7 @@ export const zh_TW: Translation = {
 	[Key.unknownSong]: "未知歌曲",
 	[Key.unknownArtist]: "未知藝術家",
 
-	// 相冊頁面
+	// 相簿頁面
 	[Key.albums]: "相冊",
 	[Key.albumsSubtitle]: "記錄生活中的美好瞬間",
 	[Key.albumsEmpty]: "暫無內容",
@@ -192,7 +192,7 @@ export const zh_TW: Translation = {
 	[Key.atomLatestPosts]: "最新文章",
 	[Key.atomWhatIsAtom]: "什麼是 Atom？",
 	[Key.atomWhatIsAtomDescription]:
-		"Atom聯合格式（Atom Syndication Format）是一個基於XML的標準，用於描述訂閱源及其資訊項。透過 Atom，你可以：",
+		"Atom 聯合格式（Atom Syndication Format）是一個基於XML的標準，用於描述訂閱來源與其相關資訊。透過 Atom，你可以：",
 	[Key.atomBenefit1]: "及時獲取網站最新內容，無需手動訪問",
 	[Key.atomBenefit2]: "在一個地方管理多個網站的訂閱",
 	[Key.atomBenefit3]: "避免錯過重要更新和文章",
@@ -326,6 +326,8 @@ export const zh_TW: Translation = {
 	[Key.postListLayout]: "文章佈局",
 	[Key.postListLayoutList]: "列表",
 	[Key.postListLayoutGrid]: "網格",
+	[Key.ultrawidePostLayout]: "寬屏文章佈局",
+	[Key.ultrawidePostLayoutHint]: "在 2K 及以上視口加寬文章頁",
 	[Key.resetAll]: "全部重置",
 	[Key.settingsThemeColor]: "主題色",
 	[Key.settingsWallpaper]: "壁紙",
@@ -333,6 +335,7 @@ export const zh_TW: Translation = {
 	[Key.settingsBanner]: "橫幅選項",
 	[Key.settingsEffects]: "特效",
 	[Key.settingsLayout]: "佈局",
+	[Key.settingsFeatures]: "功能",
 
 	// 站點統計
 	[Key.siteStats]: "站點統計",

@@ -91,6 +91,16 @@ export class FancyboxHandler {
 		);
 		this.boundSelectors.push(FANCYBOX_SELECTORS.albumImages);
 
+		// Astro 会重写 Markdown 图片的 src，但网格链接仍保留源文件路径。
+		for (const link of document.querySelectorAll<HTMLAnchorElement>(
+			".image-grid a.image-grid__link[data-fancybox]",
+		)) {
+			const src = link.querySelector("img")?.getAttribute("src");
+			if (src && src !== link.getAttribute("href")) {
+				link.setAttribute("href", src);
+			}
+		}
+
 		// 图片网格会使用各自的 data-fancybox 值分组，不能与整篇文章图片混合。
 		this.Fancybox.bind(FANCYBOX_SELECTORS.imageGrids, commonConfig);
 		this.boundSelectors.push(FANCYBOX_SELECTORS.imageGrids);

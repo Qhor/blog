@@ -110,6 +110,7 @@ export default defineConfig({
 
 	image: {
 		layout: "constrained",
+		breakpoints: [640, 1080, 1668, 2560],
 	},
 
 	server: {
